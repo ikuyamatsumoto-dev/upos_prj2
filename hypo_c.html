@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>仮説C｜一度教えても定着しない・繰り返すコストが永続する｜加盟店教育コスト削減</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1a1814; --paper:#f7f4ef; --accent:#1a2d5f; --accent-light:#eaecf5; --muted:#7a7570; --border:#ddd8d0; --hypo:#1a2d5f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--paper); color:var(--ink); line-height:1.8; font-weight:300; }
+  header { border-bottom:3px solid var(--ink); padding:50px 0 36px; text-align:center; position:relative; }
+  header::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--hypo); }
+  .hypo-badge { display:inline-block; background:var(--hypo); color:white; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.15em; padding:4px 14px; margin-bottom:16px; }
+  .back-link { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); text-decoration:none; display:block; margin-bottom:12px; }
+  .back-link:hover { color:var(--hypo); }
+  header h1 { font-family:'Noto Serif JP',serif; font-size:clamp(20px,3.5vw,34px); font-weight:700; line-height:1.4; max-width:680px; margin:0 auto 12px; }
+  header .sub { color:var(--muted); font-size:13px; font-family:'DM Mono',monospace; letter-spacing:0.05em; }
+  .container { max-width:800px; margin:0 auto; padding:0 32px; }
+  section { padding:52px 0; border-bottom:1px solid var(--border); }
+  section:last-child { border-bottom:none; }
+  .section-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+  h2 { font-family:'Noto Serif JP',serif; font-size:clamp(18px,2.8vw,26px); font-weight:700; margin-bottom:20px; line-height:1.4; }
+  p { font-size:15px; margin-bottom:14px; color:#3a3630; }
+  a { color:var(--hypo); }
+  .hypo-block { background:var(--ink); color:var(--paper); padding:36px 44px; margin:28px 0; position:relative; }
+  .hypo-block::before { content:'"'; font-family:'Noto Serif JP',serif; font-size:100px; color:var(--hypo); opacity:0.35; position:absolute; top:-16px; left:28px; line-height:1; }
+  .hypo-block p { font-family:'Noto Serif JP',serif; font-size:clamp(15px,2.2vw,19px); color:var(--paper); position:relative; z-index:1; line-height:1.8; margin:0; }
+  .hypo-block strong { color:#a0b0e8; }
+  .flow { display:flex; flex-direction:column; margin:24px 0; }
+  .flow-item { padding:16px 0 16px 24px; border-left:2px solid var(--border); position:relative; }
+  .flow-item::before { content:''; width:9px; height:9px; border-radius:50%; background:var(--hypo); position:absolute; left:-5px; top:22px; }
+  .flow-item:last-child { border-left:2px solid transparent; }
+  .flow-text { font-size:14px; color:#3a3630; }
+  .rival-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+  @media(max-width:600px) { .rival-grid { grid-template-columns:1fr; } }
+  .rival { border:1px solid var(--border); padding:20px; }
+  .rival .rnum { font-family:'DM Mono',monospace; font-size:28px; font-weight:500; color:var(--hypo); opacity:0.3; line-height:1; margin-bottom:8px; }
+  .rival h4 { font-size:14px; font-weight:500; margin-bottom:6px; }
+  .rival p { font-size:13px; color:var(--muted); margin:0; }
+  .rival.adopted { border-color:var(--hypo); background:var(--accent-light); }
+  .rival.adopted .rnum { opacity:1; }
+  .adopt-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; color:var(--hypo); display:block; margin-bottom:6px; }
+  .step-cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:24px 0; }
+  @media(max-width:600px) { .step-cards { grid-template-columns:1fr; } }
+  .step-card { border:1px solid var(--border); padding:24px; }
+  .step-card.step-a { border-top:3px solid #1a5f4a; }
+  .step-card.step-b { border-top:3px solid #1a2d5f; }
+  .step-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.2em; margin-bottom:10px; font-weight:500; }
+  .step-card.step-a .step-label { color:#1a5f4a; }
+  .step-card.step-b .step-label { color:#1a2d5f; }
+  .step-card h3 { font-size:14px; font-weight:500; margin-bottom:8px; }
+  .step-card p { font-size:13px; color:var(--muted); margin:0; }
+  .cases { display:flex; flex-direction:column; gap:28px; margin:28px 0; }
+  .case-card { border:1px solid var(--border); position:relative; }
+  .case-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--hypo); }
+  .case-head { padding:20px 24px 16px 28px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .case-head h3 { font-family:'Noto Serif JP',serif; font-size:17px; font-weight:700; margin:0; line-height:1.4; }
+  .src-tag { font-family:'DM Mono',monospace; font-size:10px; border:1px solid var(--border); padding:2px 8px; color:var(--muted); white-space:nowrap; }
+  .case-body { padding:18px 24px 22px 28px; }
+  .metrics { display:flex; gap:0; margin:16px 0; flex-wrap:wrap; }
+  .metric { background:var(--ink); color:white; padding:12px 18px; text-align:center; min-width:100px; flex:1; border-right:1px solid rgba(255,255,255,0.1); }
+  .metric:last-child { border-right:none; }
+  .metric .num { font-family:'DM Mono',monospace; font-size:20px; font-weight:500; color:#a0b0e8; display:block; line-height:1; margin-bottom:4px; }
+  .metric .lbl { font-size:11px; opacity:0.7; line-height:1.3; display:block; }
+  .what { background:#eeeef7; padding:14px 18px; margin:14px 0; font-size:14px; line-height:1.8; color:#1a1a3a; }
+  .result { background:var(--accent-light); border-left:3px solid var(--hypo); padding:10px 14px; font-size:13px; color:var(--hypo); font-family:'DM Mono',monospace; margin-top:12px; }
+  .src { margin-top:12px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); }
+  .src a { font-size:11px; }
+  .voice-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0; }
+  @media(max-width:600px) { .voice-grid { grid-template-columns:1fr; } }
+  .voice-card { border:1px solid var(--border); padding:20px; }
+  .voice-platform { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--hypo); margin-bottom:8px; display:block; }
+  .voice-card h4 { font-size:13px; font-weight:500; margin-bottom:8px; line-height:1.5; }
+  .voice-card p { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .voice-result { font-family:'DM Mono',monospace; font-size:11px; color:var(--hypo); }
+  .tools { display:flex; flex-direction:column; gap:24px; margin:24px 0; }
+  .tool { border:1px solid var(--border); padding:24px 28px; position:relative; }
+  .tool::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--hypo); }
+  .tool-tag { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; background:var(--hypo); color:white; padding:3px 9px; display:inline-block; margin-bottom:10px; }
+  .tool h3 { font-size:15px; font-weight:500; margin-bottom:10px; }
+  .tool-meta { display:flex; border:1px solid var(--border); margin:12px 0; }
+  .tm { flex:1; padding:10px 12px; border-right:1px solid var(--border); text-align:center; }
+  .tm:last-child { border-right:none; }
+  .tm .ml { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:4px; }
+  .tm .mv { font-family:'DM Mono',monospace; font-size:13px; font-weight:500; display:block; }
+  .fc-box { background:var(--accent-light); border-left:3px solid var(--hypo); padding:10px 14px; margin-top:12px; font-size:13px; color:#1a1a3a; }
+  .fc-box strong { color:var(--hypo); }
+  .compare-table { width:100%; border-collapse:collapse; margin:20px 0; font-size:13px; }
+  .compare-table th { background:var(--ink); color:white; padding:10px 14px; text-align:left; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.08em; font-weight:400; }
+  .compare-table td { padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.6; }
+  .compare-table tr:last-child td { border-bottom:none; }
+  .compare-table tr:nth-child(even) td { background:#f0f0f7; }
+  .compare-table .rec { font-family:'DM Mono',monospace; font-size:10px; background:var(--hypo); color:white; padding:2px 7px; }
+  .roadmap { display:flex; flex-direction:column; margin:24px 0; }
+  .rm-item { display:flex; gap:20px; padding-bottom:28px; position:relative; }
+  .rm-item::after { content:''; position:absolute; left:17px; top:36px; bottom:0; width:2px; background:var(--border); }
+  .rm-item:last-child::after { display:none; }
+  .rm-num { width:36px; height:36px; border-radius:50%; background:var(--hypo); color:white; display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:13px; flex-shrink:0; position:relative; z-index:1; }
+  .rm-content h3 { font-size:14px; font-weight:500; padding-top:6px; margin-bottom:5px; }
+  .rm-content p { font-size:13px; color:var(--muted); margin:0; }
+  .rm-obs { margin-top:7px; font-size:11px; color:#8a6a00; font-family:'DM Mono',monospace; background:#fdf6e3; padding:5px 9px; border-left:2px solid #8a6a00; }
+  footer { text-align:center; padding:36px 32px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.1em; border-top:1px solid var(--border); }
+  @media(max-width:600px) { .metrics { flex-direction:column; } .metric { border-right:none; border-bottom:1px solid rgba(255,255,255,0.1); } .tool-meta { flex-direction:column; } .tm { border-right:none; border-bottom:1px solid var(--border); } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a class="back-link" href="index.html">← 加盟店教育コスト削減 トップに戻る</a>
+    <div class="hypo-badge">HYPOTHESIS C</div>
+    <h1>「教えた」は「定着した」ではない<br>——反復・練習の仕組みが繰り返し教えるコストを生む</h1>
+    <p class="sub">FC加盟店教育コスト削減｜知識定着・継続学習問題の仮説</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <section>
+    <div class="section-label">Section 01 — Bottleneck Hypothesis</div>
+    <h2>なぜ教育コストは下がらないのか——競合仮説と主軸仮説</h2>
+
+    <div class="rival-grid">
+      <div class="rival">
+        <div class="rnum">A</div>
+        <h4>ナレッジ形式知化の問題</h4>
+        <p>SVの暗黙知がデータ化されていない。教える人がいないと教育が成立しない。（→ 仮説A）</p>
+      </div>
+      <div class="rival">
+        <div class="rnum">B</div>
+        <h4>即時アクセスの問題</h4>
+        <p>マニュアルがあっても「今すぐ聞けない」。SVの稼働時間外に答えが得られない。（→ 仮説B）</p>
+      </div>
+      <div class="rival adopted">
+        <span class="adopt-label">▶ 採用仮説</span>
+        <div class="rnum">C</div>
+        <h4>定着・継続学習の問題</h4>
+        <p>研修を受けても実際の業務で使えない。練習・フィードバックの機会がなく、「何度も教え直す」コストが永続する。</p>
+      </div>
+      <div class="rival">
+        <div class="rnum">D</div>
+        <h4>効果可視化の問題</h4>
+        <p>誰がどのスキルをどの程度習得しているか管理者が把握できない。（→ 仮説D）</p>
+      </div>
+    </div>
+
+    <div class="hypo-block">
+      <p>「教えた回数」ではなく「<strong>練習した回数と即時フィードバック</strong>」が習熟を生む。研修は「知識を渡す場」でしかなく、知識が身体化するには反復と修正が必要。この仕組みがないと、教えても教えてもリセットが繰り返される。</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-item"><div class="flow-text"><strong>集合研修や動画視聴で一度だけ学ぶ</strong>——「わかった気がする」で終わる</div></div>
+      <div class="flow-item"><div class="flow-text"><strong>現場で実際に試す機会がない or 失敗できない</strong>——顧客対応で練習するしかない環境</div></div>
+      <div class="flow-item"><div class="flow-text"><strong>1ヶ月後には内容を忘れている</strong>——エビングハウスの忘却曲線：1日後に67%を忘れる</div></div>
+      <div class="flow-item"><div class="flow-text"><strong>同じことをまたSVが教え直す</strong>——繰り返しのOJTコストが永続する構造</div></div>
+      <div class="flow-item"><div class="flow-text"><strong>スタッフ入れ替えのたびにリセット</strong>——離職率が高いFCほど教育コストが雪だるま式に増える</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Section 02 — Two-Step Approach</div>
+    <h2>2段階アプローチ</h2>
+    <div class="step-cards">
+      <div class="step-card step-a">
+        <div class="step-label">STEP A — 根本解消</div>
+        <h3>スキマ時間にできる反復練習の仕組みを作る</h3>
+        <p>毎日5分のマイクロラーニング・クイズ配信・AIロールプレイで「知識が身体化する」環境を作る。研修を受ける回数を増やすのではなく、毎日少しずつ定着させる。</p>
+      </div>
+      <div class="step-card step-b">
+        <div class="step-label">STEP B — スケール</div>
+        <h3>AIロールプレイで接客・商談を無限に練習できる環境</h3>
+        <p>Claude APIやChatGPTを使ったシナリオ練習環境を構築。「厳しいお客様役」「価格交渉のお客様役」をAIが演じ、何度でも失敗できる安全な練習場を作る。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Section 03 — Verified Cases</div>
+    <h2>定着・継続学習の実績事例</h2>
+
+    <div class="cases">
+
+      <div class="case-card">
+        <div class="case-head">
+          <h3>きちりホールディングス × shouin+<br>——OJT時間を50%削減・トレーナー残業70%削減</h3>
+          <span class="src-tag">検証済み / shouin+公式</span>
+        </div>
+        <div class="case-body">
+          <div class="metrics">
+            <div class="metric"><span class="num">50%</span><span class="lbl">OJT時間削減<br>40h→20h</span></div>
+            <div class="metric"><span class="num">70%</span><span class="lbl">トレーナー<br>残業削減</span></div>
+          </div>
+          <div class="what">飲食チェーン（全国展開・2,000名以上）が短尺動画マニュアル（例：「なみなみスパークリングの注ぎ方」）をshouin+で配信。動画→確認テスト→チェックリストの学習サイクルを構築。スタッフが自分のペースで繰り返し視聴できる設計。</div>
+          <div class="result">▶ 1人あたりのOJT時間を40h→20hに半減。トレーナー残業も70%削減。外国籍スタッフにも動画で均質に教育できた。</div>
+          <div class="src">出典：<a href="https://media.shouin.io/ojt-efficiency" target="_blank">shouin+ OJT効率化事例</a><br>注：shouin+は有料LMS。同等の仕組みはGoogle FormsとGASで低コスト再現可能。</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-head">
+          <h3>全国展開カフェFC × eラーニング<br>——離職率54.9%→22.0%（33ポイント改善）</h3>
+          <span class="src-tag">参考値 / etudes.jp</span>
+        </div>
+        <div class="case-body">
+          <div class="metrics">
+            <div class="metric"><span class="num">54.9%</span><span class="lbl">未実施店舗<br>離職率</span></div>
+            <div class="metric"><span class="num">22.0%</span><span class="lbl">実施店舗<br>離職率</span></div>
+            <div class="metric"><span class="num">▲33pt</span><span class="lbl">離職率改善</span></div>
+          </div>
+          <div class="what">コーヒー専門プログラムをeラーニング（5分以内の動画コンテンツ）化。「学んでいる実感・成長実感」がスタッフの定着につながったと分析。マイクロラーニングで教育コストと離職コストを同時に削減した事例。</div>
+          <div class="result">▶ eラーニング実施店舗と未実施店舗で離職率に33ポイントの差。教育が離職防止にも直結することを示す。</div>
+          <div class="src">出典：<a href="https://etudes.jp/blog/franchise-staff-training" target="_blank">etudes.jp — フランチャイズ加盟店への教育手法</a>（参考値）</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-head">
+          <h3>AIロールプレイ導入効果（業界横断）<br>——知識定着率が従来研修の2〜3倍</h3>
+          <span class="src-tag">参考値 / jenova.ai</span>
+        </div>
+        <div class="case-body">
+          <div class="metrics">
+            <div class="metric"><span class="num">70〜80%</span><span class="lbl">AIロールプレイ<br>後の定着率</span></div>
+            <div class="metric"><span class="num">20〜30%</span><span class="lbl">従来研修<br>の定着率</span></div>
+            <div class="metric"><span class="num">▲40〜70%</span><span class="lbl">オンボーディング<br>期間短縮</span></div>
+          </div>
+          <div class="what">接客・営業系職種でのAIロールプレイ導入データ。「厳しい顧客役」をAIが演じ、何度でも失敗できる安全な練習環境を提供。ChatGPT/Claude APIで構築可能で、上司・先輩の時間を使わずに練習頻度を増やせる。</div>
+          <div class="result">▶ AIロールプレイ導入企業の初年度ROIは300〜500%の試算も（参考値）。人件費に換算すると練習コストがほぼゼロになる。</div>
+          <div class="src">出典：<a href="https://www.jenova.ai/ja/resources/ai-role-playing-assistant" target="_blank">jenova.ai — AIロールプレイングアシスタント2026</a>（参考値・概算）</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Section 04 — Field Voices</div>
+    <h2>現場の声——実務者が作ったクイズ・練習環境</h2>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <span class="voice-platform">Qiita</span>
+        <h4>自社マニュアルをAIがクイズ化してSlack Appで毎日配信</h4>
+        <p>LangChain + ChromaDB でマニュアルをRAG化 → ChatGPTがクイズ自動生成 → Slackのボタンで回答 → 正誤DM。スキマ時間に学習継続。</p>
+        <div class="voice-result">→ <a href="https://qiita.com/owayo/items/e43f6d48e84bcec9bf64" target="_blank">qiita.com/owayo</a></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-platform">Qiita</span>
+        <h4>Google Forms + GAS で理解度クイズ自動採点・メール送信</h4>
+        <p>Formsでクイズ作成 → GASで自動採点 → 受講者にメールで結果送信 → Sheetsに成績記録。採点・フィードバックを完全自動化。</p>
+        <div class="voice-result">→ <a href="https://qiita.com/soundTricker/items/c9f2cfe70bb73a67a3e2" target="_blank">qiita.com/soundTricker</a></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-platform">officebot</span>
+        <h4>ChatGPTに「厳しい顧客役」を演じさせてロールプレイ練習</h4>
+        <p>「価格交渉するお客様役」「クレームを言うお客様役」をChatGPTに設定し、何度でも接客練習。終了後に「改善点を教えて」でAIフィードバック。</p>
+        <div class="voice-result">→ <a href="https://officebot.jp/columns/use-cases/chatgpt-employee-education/" target="_blank">officebot.jp</a></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-platform">Zenn</span>
+        <h4>LLM × Slack × Notionで社内ナレッジを自動蓄積</h4>
+        <p>Slackの投稿をLLMで要約 → Notionに自動蓄積 → 検索可能なFAQに。店長のQ&Aを新人スタッフの学習ナレッジに自動転換。</p>
+        <div class="voice-result">→ <a href="https://zenn.dev/neoai/articles/768b65f5655171" target="_blank">zenn.dev/neoai</a></div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-platform">note</span>
+        <h4>GAS × Slack 毎日1問クイズbot</h4>
+        <p>スプレッドシートに問題を登録 → GASが毎朝自動投稿 → ボタンで回答 → DMで解説 → 正解数を記録。問題をFC研修内容に差し替えるだけで転用可能。</p>
+        <div class="voice-result">→ GAS + Slack Incoming Webhooks で構築</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Section 05 — Implementation Patterns</div>
+    <h2>すぐ試せる実装パターン</h2>
+
+    <div class="tools">
+
+      <div class="tool">
+        <div class="tool-tag">Pattern 01 — コスト最小</div>
+        <h3>Google Forms + Sheets + GAS｜クイズ自動配信・自動採点・成績管理</h3>
+        <p style="font-size:14px;color:#3a3630;margin-bottom:12px;">スプレッドシートに問題を入力 → GASが毎週月曜にFormsを自動生成・メール配信 → 回答後にGASが自動採点しメールで結果送信 → Sheetsに成績を自動蓄積。ほぼ0円で構築可能。</p>
+        <div class="tool-meta">
+          <div class="tm"><span class="ml">構築時間</span><span class="mv">1〜2週間</span></div>
+          <div class="tm"><span class="ml">月額コスト</span><span class="mv">ほぼ0円</span></div>
+          <div class="tm"><span class="ml">必要スキル</span><span class="mv">GAS基礎</span></div>
+        </div>
+        <div class="fc-box"><strong>ユーポス転用：</strong>査定知識・クレーム対応・システム操作のクイズを毎週自動配信。正答率が低いスタッフ・問題を把握できる。ChatGPTにコードを書かせれば非エンジニアでも構築可能。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-tag">Pattern 02 — 最も続けやすい</div>
+        <h3>Slack Bot + 毎日クイズ配信｜スキマ5分で継続学習</h3>
+        <p style="font-size:14px;color:#3a3630;margin-bottom:12px;">スプレッドシートに問題バンクを作成 → GASのトリガーで毎朝9時にSlackチャンネルへ1問投稿 → スタッフがボタンで回答 → DMで正解・解説を受信 → 正解率をSheetsに記録。</p>
+        <div class="tool-meta">
+          <div class="tm"><span class="ml">構築時間</span><span class="mv">1〜3週間</span></div>
+          <div class="tm"><span class="ml">月額コスト</span><span class="mv">ほぼ0円〜</span></div>
+          <div class="tm"><span class="ml">必要スキル</span><span class="mv">GAS + Slack API基礎</span></div>
+        </div>
+        <div class="fc-box"><strong>ユーポス転用：</strong>全店舗のスタッフが毎朝同じタイミングで1問練習。継続することで知識定着率が従来研修の2〜3倍になる（参考値）。Slack未導入の場合はLINE公式アカウントに同等のbotを構築可能。</div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-tag">Pattern 03 — 高定着</div>
+        <h3>Claude API + LINE｜AIが顧客役を演じるロールプレイ練習</h3>
+        <p style="font-size:14px;color:#3a3630;margin-bottom:12px;">GAS + LINE Messaging API経由でClaude APIを呼び出す。「価格交渉するお客様役」「急いでいるお客様役」などのシナリオをプロンプトで設定し、スタッフが実際の接客をシミュレーション。終了後にAIが改善点をフィードバック。</p>
+        <div class="tool-meta">
+          <div class="tm"><span class="ml">構築時間</span><span class="mv">2〜6週間</span></div>
+          <div class="tm"><span class="ml">月額コスト</span><span class="mv">100セッション<br>約200〜500円</span></div>
+          <div class="tm"><span class="ml">必要スキル</span><span class="mv">API呼び出し基礎<br>プロンプト設計</span></div>
+        </div>
+        <div class="fc-box"><strong>ユーポス転用：</strong>査定商談・クレーム対応・価格交渉などのシナリオをAIが演じ、スタッフが何度でも練習できる。上司・SVの時間を使わずに練習頻度を増やせるのが最大のメリット。LINEを使うので加盟店スタッフのITリテラシー不問。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Section 06 — Comparison</div>
+    <h2>パターン比較</h2>
+    <table class="compare-table">
+      <thead>
+        <tr><th>パターン</th><th>構築時間</th><th>月額コスト</th><th>IT難易度</th><th>向いているケース</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Forms + Sheets + GAS</strong><br>クイズ自動配信</td>
+          <td>1〜2週間</td><td>ほぼ0円</td><td>★★☆☆☆</td>
+          <td>まず試す・コスト最優先<br><span class="rec">コスト最小</span></td>
+        </tr>
+        <tr>
+          <td><strong>Slack Bot + 毎日クイズ</strong><br>継続習慣化</td>
+          <td>1〜3週間</td><td>ほぼ0円〜</td><td>★★☆☆☆</td>
+          <td>Slack導入済み・毎日継続したい<br><span class="rec">継続しやすい</span></td>
+        </tr>
+        <tr>
+          <td><strong>Claude API + LINE</strong><br>AIロールプレイ</td>
+          <td>2〜6週間</td><td>200〜500円/月</td><td>★★★☆☆</td>
+          <td>接客・商談スキルを伸ばしたい<br><span class="rec">高定着</span></td>
+        </tr>
+        <tr>
+          <td><strong>Notion + AI</strong><br>コンテンツ管理</td>
+          <td>2〜4週間</td><td>1,200円/人/月〜</td><td>★☆☆☆☆</td>
+          <td>コンテンツ管理を整備したい<br>クイズ配信はZapier等が別途必要</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="section-label">Section 07 — Roadmap</div>
+    <h2>実行ロードマップ</h2>
+    <div class="roadmap">
+      <div class="rm-item">
+        <div class="rm-num">1</div>
+        <div class="rm-content">
+          <h3>問題バンクを作る——教えたいことをクイズ形式に変換（1〜2週間）</h3>
+          <p>SVが「よく聞かれること」「よくミスすること」を30〜50問のクイズにまとめる。AIに「この内容を4択クイズにして」と頼めば数時間で完成。</p>
+          <div class="rm-obs">⚠ 障壁：問題を作る工数がかかる。まずは10問だけでもよい。ChatGPTに既存マニュアルを渡してクイズ化させるのが最速。</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-num">2</div>
+        <div class="rm-content">
+          <h3>Google Forms + GASで自動配信をパイロット（2〜4週間）</h3>
+          <p>1〜3店舗で毎週クイズ自動配信を試験導入。受講率・正答率を計測し、「定着しやすい問題」「定着しない問題」を把握する。</p>
+          <div class="rm-obs">⚠ 障壁：スタッフが「また宿題か」と思わないようにする。1問・2分以内・正解すると褒められる体験設計が定着のポイント。</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-num">3</div>
+        <div class="rm-content">
+          <h3>AIロールプレイ環境を追加（2〜4週間）</h3>
+          <p>Claude APIとLINEをつないで「査定商談シナリオ」のAI練習環境を構築。新人スタッフが独力で練習できる体制を作る。</p>
+          <div class="rm-obs">⚠ 障壁：シナリオ設計に時間がかかる。まず「最もよくある査定相談1パターン」だけで試作し、徐々に増やす。</div>
+        </div>
+      </div>
+      <div class="rm-item">
+        <div class="rm-num">4</div>
+        <div class="rm-content">
+          <h3>全店舗展開・新人研修フローに組み込む（1〜2ヶ月）</h3>
+          <p>「入社1週目はこのクイズを毎日、2週目からはAIロールプレイ3セット」という標準フローに組み込み、SVの個別OJT時間を削減する。</p>
+          <div class="rm-obs">⚠ 障壁：店舗ごとにITリテラシーが異なる。LINEをエントリーポイントにすれば最もハードルが低い。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<footer>FC加盟店教育コスト削減 AI活用レポート｜仮説C：定着・継続学習問題 — 2025</footer>
+</body>
+</html>

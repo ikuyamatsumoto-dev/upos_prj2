@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加盟店教育コスト削減 × AI活用｜4仮説レポート</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1a1814; --paper:#f7f4ef; --muted:#7a7570; --border:#ddd8d0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Noto Sans JP',sans-serif; background:var(--paper); color:var(--ink); line-height:1.8; font-weight:300; }
+  header { border-bottom:3px solid var(--ink); padding:60px 0 44px; text-align:center; }
+  header .eyebrow { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); margin-bottom:16px; display:block; }
+  header h1 { font-family:'Noto Serif JP',serif; font-size:clamp(22px,4vw,42px); font-weight:700; line-height:1.35; margin-bottom:14px; }
+  header .sub { color:var(--muted); font-size:14px; font-family:'DM Mono',monospace; }
+  .container { max-width:860px; margin:0 auto; padding:0 32px; }
+  .intro { padding:48px 0 36px; }
+  .intro p { font-size:15px; color:#3a3630; max-width:680px; }
+  .framework { background:var(--ink); color:white; padding:28px 36px; margin:24px 0 0; }
+  .framework p { color:rgba(255,255,255,0.75); font-size:14px; margin:0; }
+  .framework strong { color:#f0e8d8; }
+  .core-hypo { background:#f2ede4; border-left:4px solid #1a1814; padding:20px 24px; margin:24px 0 0; }
+  .core-hypo .ch-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; display:block; }
+  .core-hypo p { font-family:'Noto Serif JP',serif; font-size:16px; color:var(--ink); margin:0; line-height:1.7; }
+  .core-hypo strong { color:#1a1814; }
+  .hypo-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:48px 0; }
+  @media(max-width:640px) { .hypo-grid { grid-template-columns:1fr; } }
+  .hypo-card { border:1px solid var(--border); text-decoration:none; color:var(--ink); display:block; position:relative; transition:transform 0.15s, box-shadow 0.15s; }
+  .hypo-card:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.08); }
+  .hypo-card-top { height:5px; }
+  .hypo-card.a .hypo-card-top { background:#c0392b; }
+  .hypo-card.b .hypo-card-top { background:#1a5f4a; }
+  .hypo-card.c .hypo-card-top { background:#1a2d5f; }
+  .hypo-card.d .hypo-card-top { background:#8b4520; }
+  .hypo-card-inner { padding:28px 28px 48px; }
+  .hypo-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--muted); margin-bottom:10px; display:block; }
+  .hypo-card.a .hypo-label { color:#c0392b; }
+  .hypo-card.b .hypo-label { color:#1a5f4a; }
+  .hypo-card.c .hypo-label { color:#1a2d5f; }
+  .hypo-card.d .hypo-label { color:#8b4520; }
+  .hypo-card h2 { font-family:'Noto Serif JP',serif; font-size:clamp(15px,2.4vw,19px); font-weight:700; line-height:1.5; margin-bottom:12px; }
+  .hypo-card p { font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:16px; }
+  .hypo-card .tag-row { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-family:'DM Mono',monospace; font-size:10px; border:1px solid var(--border); padding:2px 8px; color:var(--muted); }
+  .hypo-card.a .tag { border-color:#c0392b; color:#c0392b; }
+  .hypo-card.b .tag { border-color:#1a5f4a; color:#1a5f4a; }
+  .hypo-card.c .tag { border-color:#1a2d5f; color:#1a2d5f; }
+  .hypo-card.d .tag { border-color:#8b4520; color:#8b4520; }
+  .arrow { position:absolute; bottom:24px; right:24px; font-family:'DM Mono',monospace; font-size:18px; color:var(--border); transition:color 0.15s; }
+  .hypo-card:hover .arrow { color:var(--ink); }
+  .note-section { padding:0 0 56px; }
+  .note-section h3 { font-family:'Noto Serif JP',serif; font-size:18px; font-weight:700; margin-bottom:16px; }
+  .note-section p { font-size:14px; color:#3a3630; }
+  .note-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:20px; }
+  @media(max-width:640px) { .note-grid { grid-template-columns:1fr; } }
+  .note-box { background:white; border:1px solid var(--border); padding:18px 20px; }
+  .note-box .nb-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; display:block; }
+  .note-box h4 { font-size:13px; font-weight:500; margin-bottom:6px; line-height:1.5; }
+  .note-box p { font-size:12px; color:var(--muted); margin:0; }
+  .other-link { padding:0 0 48px; }
+  .other-link a { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); text-decoration:none; border:1px solid var(--border); padding:8px 16px; display:inline-block; }
+  .other-link a:hover { color:var(--ink); border-color:var(--ink); }
+  footer { text-align:center; padding:36px 32px; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.1em; border-top:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="eyebrow">FC Education Cost Reduction × AI — Strategy Report</span>
+    <h1>加盟店教育コスト削減<br>——AI活用の実態と実装アイデア</h1>
+    <p class="sub">FC本部向け｜ボトルネック仮説4選 × 実績事例 × 実装パターン</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="intro">
+    <p>SVの数、研修の頻度、マニュアルの量——問題はそこではない。教育コストが下がらない構造的な原因を4つの仮説に分解し、それぞれに実績事例・すぐ試せる実装パターン・実行ロードマップを整理した。</p>
+
+    <div class="core-hypo">
+      <span class="ch-label">共通の根本仮説</span>
+      <p>「<strong>教えるコストではなく、ナレッジが人の頭の中にしかないことがコストを生んでいる</strong>」——ナレッジを形式知に変換し、AIでスケールさせる2段階が解決の基本構造。</p>
+    </div>
+
+    <div class="framework" style="margin-top:20px;">
+      <p><strong>クリティカルシンキングの前提：</strong>4つの仮説は排他的ではなく、複数が同時に存在している可能性があります。どの仮説が最も大きなボトルネックかを診断した上で、優先順位をつけて取り組むことを推奨します。</p>
+    </div>
+  </div>
+
+  <div class="hypo-grid">
+
+    <a class="hypo-card a" href="hypo_a.html">
+      <div class="hypo-card-top"></div>
+      <div class="hypo-card-inner">
+        <span class="hypo-label">HYPOTHESIS A</span>
+        <h2>ナレッジが人の頭の中にしかない<br>——形式知化の問題</h2>
+        <p>SVや本部担当者の暗黙知が標準化されていない。加盟店が増えるほど教育コストが比例して増える構造。スタッフが辞めるたびに最初から教え直す永続的なコスト要因。</p>
+        <div class="tag-row">
+          <span class="tag">Dify + PDF</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">n8n + Drive</span>
+          <span class="tag">ChatGPT/Claude</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+
+    <a class="hypo-card b" href="hypo_b.html">
+      <div class="hypo-card-top"></div>
+      <div class="hypo-card-inner">
+        <span class="hypo-label">HYPOTHESIS B</span>
+        <h2>「今すぐ聞けない」が<br>電話コストと判断ミスを生む</h2>
+        <p>マニュアルがあってもSVに繋がらない時間帯・繁忙期に答えが得られない。加盟店スタッフが手を止めて待つコスト、独自判断による品質のばらつきが発生し続ける。</p>
+        <div class="tag-row">
+          <span class="tag">LINE + Dify</span>
+          <span class="tag">GAS + Gemini</span>
+          <span class="tag">n8n + LINE</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+
+    <a class="hypo-card c" href="hypo_c.html">
+      <div class="hypo-card-top"></div>
+      <div class="hypo-card-inner">
+        <span class="hypo-label">HYPOTHESIS C</span>
+        <h2>「教えた」は「定着した」ではない<br>——繰り返し教えるコストが永続する</h2>
+        <p>研修を受けても現場で使えない。練習・フィードバックの仕組みがなく、SVが同じことを何度も教え直す。スタッフ入れ替えのたびにリセットされる構造。</p>
+        <div class="tag-row">
+          <span class="tag">GAS + Forms クイズ</span>
+          <span class="tag">Slack Bot</span>
+          <span class="tag">Claude AIロールプレイ</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+
+    <a class="hypo-card d" href="hypo_d.html">
+      <div class="hypo-card-top"></div>
+      <div class="hypo-card-inner">
+        <span class="hypo-label">HYPOTHESIS D</span>
+        <h2>効果が見えないと<br>改善サイクルが回らない</h2>
+        <p>誰がどのスキルをどの程度習得しているか管理者が把握できない。「教えました」で終わり、何を強化すべきか感覚頼みになっている。予算が教育に使われているが効果測定ゼロ。</p>
+        <div class="tag-row">
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Notion スキルマップ</span>
+          <span class="tag">GAS + Slack通知</span>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="note-section">
+    <h3>各レポートに共通して含まれる内容</h3>
+    <div class="note-grid">
+      <div class="note-box">
+        <span class="nb-label">Critical Thinking</span>
+        <h4>競合仮説との比較</h4>
+        <p>主軸仮説だけでなく、他3つの仮説との違いと採用理由を明記。断言せず構造で考える。</p>
+      </div>
+      <div class="note-box">
+        <span class="nb-label">Verified Cases</span>
+        <h4>出典付き実績事例</h4>
+        <p>PRtimes・公式ブログ等で確認できた数値のみ「検証済み」掲載。推計は「参考値」と明記。</p>
+      </div>
+      <div class="note-box">
+        <span class="nb-label">Implementation</span>
+        <h4>1〜2ヶ月で動く実装</h4>
+        <p>構築時間・月額コスト・必要スキルを明記。大規模開発不要。まず試せる粒度にこだわった。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="other-link">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">関連レポート</p>
+    <a href="https://ikuyamatsumoto-dev.github.io/upos_prj/" target="_blank">ユーポス × 基幹システム × AI活用提案（4仮説）→</a>
+  </div>
+
+</div>
+
+<footer>
+  FC加盟店教育コスト削減 × AI活用提案 — 2025 ｜ insight-to-pages by Claude Code
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FC加盟店教育コスト削減｜AI活用の実態と実装アイデア</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --paper: #f7f4ef;
+    --accent: #c84b2f;
+    --accent-light: #f0e8e4;
+    --muted: #7a7570;
+    --border: #ddd8d0;
+    --step-a: #2c5f4a;
+    --step-b: #1e3a5f;
+    --tool-1: #2c5f4a;
+    --tool-2: #1e3a5f;
+    --tool-3: #5f2c4a;
+    --tool-4: #4a3c1e;
+    --warning: #8a6a00;
+    --warning-bg: #fdf6e3;
+    --note-color: #41c9b4;
+    --nikkei: #c00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 3px solid var(--ink);
+    padding: 60px 0 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--accent);
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 3.5vw, 38px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    max-width: 720px;
+    margin: 0 auto 16px;
+  }
+  header .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 820px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  p { font-size: 15px; margin-bottom: 16px; color: #3a3630; }
+
+  a { color: var(--step-b); text-decoration: underline; }
+  a:hover { color: var(--accent); }
+
+  /* ── HYPOTHESIS ── */
+  .hypothesis {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 48px;
+    margin: 32px 0;
+    position: relative;
+  }
+  .hypothesis::before {
+    content: '"';
+    font-family: 'Noto Serif JP', serif;
+    font-size: 120px;
+    color: var(--accent);
+    opacity: 0.3;
+    position: absolute;
+    top: -20px; left: 32px;
+    line-height: 1;
+  }
+  .hypothesis p {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--paper);
+    position: relative; z-index: 1;
+    line-height: 1.7; margin: 0;
+  }
+  .hypothesis strong { color: #f0a080; }
+
+  /* ── FLOW ── */
+  .flow { display: flex; flex-direction: column; margin: 32px 0; }
+  .flow-item {
+    padding: 20px 0 20px 28px;
+    border-left: 2px solid var(--border);
+    position: relative;
+  }
+  .flow-item::before {
+    content: '';
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    left: -6px; top: 26px;
+  }
+  .flow-item:last-child { border-left: 2px solid transparent; }
+  .flow-text { font-size: 15px; color: #3a3630; }
+
+  /* ── STEPS ── */
+  .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+  @media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } }
+
+  .step-card { padding: 28px 32px; position: relative; overflow: hidden; }
+  .step-card.a { background: var(--step-a); color: white; }
+  .step-card.b { background: var(--step-b); color: white; }
+  .step-card .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 64px; font-weight: 500;
+    opacity: 0.15;
+    position: absolute; right: 16px; top: 8px; line-height: 1;
+  }
+  .step-card h3 { color: white; font-size: 13px; letter-spacing: 0.1em; margin-bottom: 8px; opacity: 0.7; text-transform: uppercase; }
+  .step-card p { color: rgba(255,255,255,0.9); font-size: 17px; font-family: 'Noto Serif JP', serif; margin: 0; }
+
+  /* ── REAL CASE CARDS (大) ── */
+  .real-cases { display: flex; flex-direction: column; gap: 32px; margin: 32px 0; }
+
+  .real-card {
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .real-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: var(--accent);
+  }
+
+  .real-card-header {
+    padding: 24px 28px 18px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .real-card-header h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .src-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .real-card-body { padding: 20px 28px 24px 32px; }
+
+  .metrics-row {
+    display: flex;
+    gap: 0;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .metric-box {
+    background: var(--ink);
+    color: white;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 110px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    flex: 1;
+  }
+  .metric-box:last-child { border-right: none; }
+  .metric-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: #f0a080;
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .metric-label {
+    font-size: 11px;
+    opacity: 0.7;
+    line-height: 1.3;
+    display: block;
+  }
+  @media (max-width: 600px) {
+    .metrics-row { flex-direction: column; }
+    .metric-box { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+
+  .what-box {
+    background: #f0f4f8;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #2a3a4a;
+  }
+
+  .result-bar {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    margin-top: 14px;
+  }
+
+  .src-link {
+    margin-top: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .src-link a { font-size: 11px; }
+
+  /* ── NOTE CASES GRID ── */
+  .note-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 32px 0;
+  }
+  @media (max-width: 600px) { .note-grid { grid-template-columns: 1fr; } }
+
+  .note-card {
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+  }
+  .note-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--note-color);
+    color: white;
+    padding: 3px 8px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .note-card h4 {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .note-card h4 a { font-size: 14px; color: var(--ink); }
+  .note-card h4 a:hover { color: var(--accent); }
+  .note-card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.7; }
+  .note-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ── TOOL CARDS ── */
+  .tools { display: flex; flex-direction: column; gap: 32px; margin: 32px 0; }
+
+  .tool-card {
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+  }
+  .tool-card.t1::before { background: var(--tool-1); }
+  .tool-card.t2::before { background: var(--tool-2); }
+  .tool-card.t3::before { background: var(--tool-3); }
+  .tool-card.t4::before { background: var(--tool-4); }
+
+  .tool-header {
+    padding: 20px 28px 18px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tool-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    color: white;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+  .tool-card.t1 .tool-tag { background: var(--tool-1); }
+  .tool-card.t2 .tool-tag { background: var(--tool-2); }
+  .tool-card.t3 .tool-tag { background: var(--tool-3); }
+  .tool-card.t4 .tool-tag { background: var(--tool-4); }
+
+  .diff-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .tool-header h3 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .tool-body { padding: 20px 28px 24px 32px; }
+
+  .tool-meta {
+    display: flex;
+    border: 1px solid var(--border);
+    margin: 18px 0;
+  }
+  .tool-meta-item {
+    flex: 1;
+    padding: 12px 14px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .tool-meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .meta-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    display: block;
+    line-height: 1.3;
+  }
+  @media (max-width: 600px) {
+    .tool-meta { flex-direction: column; }
+    .tool-meta-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .tool-meta-item:last-child { border-bottom: none; }
+  }
+
+  .how-steps {
+    background: #f0f4f0;
+    padding: 16px 20px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .how-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 3px 0;
+    color: #2a3a2a;
+  }
+  .step-arrow { color: var(--step-a); font-weight: bold; flex-shrink: 0; }
+
+  .fc-box {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #5a2010;
+  }
+  .fc-box strong { color: var(--accent); }
+
+  /* ── COMPARISON TABLE ── */
+  table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 13px; }
+  th {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 11px 16px;
+    text-align: left;
+    font-weight: 400;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+  td:first-child { font-weight: 500; }
+
+  /* ── ROADMAP ── */
+  .roadmap { display: flex; flex-direction: column; margin: 32px 0; }
+  .roadmap-item { display: flex; gap: 24px; padding-bottom: 32px; position: relative; }
+  .roadmap-item::after {
+    content: '';
+    position: absolute;
+    left: 19px; top: 40px; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .roadmap-item:last-child::after { display: none; }
+  .roadmap-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .roadmap-content h3 { font-size: 15px; font-weight: 500; padding-top: 8px; margin-bottom: 6px; }
+  .roadmap-content p { font-size: 13px; color: var(--muted); margin: 0; }
+  .roadmap-tool {
+    display: inline-block; margin-top: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--ink); color: var(--paper);
+    padding: 3px 8px;
+  }
+  .roadmap-obstacle {
+    margin-top: 8px; font-size: 12px;
+    color: var(--warning);
+    font-family: 'DM Mono', monospace;
+    background: var(--warning-bg);
+    padding: 6px 10px;
+    border-left: 2px solid var(--warning);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--border);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <a href="index.html" style="font-family:'DM Mono',monospace;font-size:11px;color:#7a7570;text-decoration:none;display:block;margin-bottom:12px;">← 加盟店教育コスト削減 トップに戻る</a>
+    <div style="display:inline-block;background:#c0392b;color:white;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;padding:4px 14px;margin-bottom:16px;">HYPOTHESIS A</div>
+    <div class="header-label fade-in">FC本部 × AI活用 調査レポート</div>
+    <h1 class="fade-in delay-1">加盟店教育コスト削減<br>AI活用の実態と実装アイデア</h1>
+    <div class="subtitle fade-in delay-2">ボトルネック仮説 → 他チェーンの実績 → note現場の声 → 実装パターン</div>
+  </div>
+</header>
+
+
+<!-- HYPOTHESIS -->
+<section>
+  <div class="container">
+    <div class="section-label">ボトルネック仮説</div>
+    <h2>なぜ教育コストは下がらないのか</h2>
+    <p>SVの数、研修の頻度、マニュアルの量——問題はそこではない。根本にある構造はこうだ。</p>
+
+    <div class="hypothesis fade-in">
+      <p>「教えるコストではなく、<strong>ナレッジが人の頭の中にしかないこと</strong>がコストを生んでいる」</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-item">
+        <div class="flow-text">ナレッジが標準化されていない（SVや本部担当者の頭の中にある）</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-text">SVや本部担当者が直接説明するしかない → 加盟店が増えるほどコストが比例して増える</div>
+      </div>
+      <div class="flow-item">
+        <div class="flow-text">スタッフが辞めるたびに最初から教え直す → 永続的なコスト要因になる</div>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card a">
+        <div class="step-num">A</div>
+        <h3>Step A — 先に必須</h3>
+        <p>暗黙知を<br>形式知に変換する</p>
+      </div>
+      <div class="step-card b">
+        <div class="step-num">B</div>
+        <h3>Step B — Aの後</h3>
+        <p>形式知を<br>AIでスケールさせる</p>
+      </div>
+    </div>
+    <p style="font-size:13px; color:var(--muted);">⚠ Step Aをスキップしていきなりbotを入れると、低品質なナレッジをAIが展開するだけになり現場の信頼を失う。まず「何を教えるか」をデータ化することが先決。</p>
+  </div>
+</section>
+
+
+<!-- REAL CASES: FC CHAINS -->
+<section>
+  <div class="container">
+    <div class="section-label">他チェーンの実績（数値あり）</div>
+    <h2>FC・多店舗チェーンが実際に出した結果</h2>
+    <p>「本当に効果が出るのか」という疑問への答えとして、公式発表・報道ベースの事例を並べる。</p>
+
+    <div class="real-cases">
+
+      <!-- ファミリーマート -->
+      <div class="real-card">
+        <div class="real-card-header">
+          <div>
+            <h3>ファミリーマート｜AIマニュアル音声検索</h3>
+          </div>
+          <span class="src-badge">日経新聞 / 公式PR 2024年8月</span>
+        </div>
+        <div class="real-card-body">
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-num">1/3</span>
+              <span class="metric-label">マニュアル検索<br>時間を短縮</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">7,000店</span>
+              <span class="metric-label">展開済み<br>（2024年7月末）</span>
+            </div>
+          </div>
+
+          <div class="what-box">
+            人型AIアシスタント「レイチェル／アキラ」に生成AIを搭載。レジ操作・スタッフ育成・機器操作・労務管理・緊急時対応などの業務マニュアルを<strong>音声で検索・回答</strong>できるシステムを導入。従来は担当者に電話して聞くか、分厚いマニュアルを手で探していた。
+          </div>
+
+          <div class="result-bar">→ マニュアル検索時間を従来の3分の1に短縮。7,000店舗に一括展開済み</div>
+          <div class="src-link">
+            出典：<a href="https://www.nikkei.com/article/DGXZQOUC193G00Z10C24A7000000/" target="_blank">日本経済新聞</a>
+            ／ <a href="https://www.family.co.jp/company/news_releases/2024/20240802_01.html" target="_blank">ファミリーマート公式</a>
+            ／ <a href="https://prtimes.jp/main/html/rd/p/000000033.000033615.html" target="_blank">PR TIMES（クーガー社）</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 松屋フーズ -->
+      <div class="real-card">
+        <div class="real-card-header">
+          <div>
+            <h3>松屋フーズ｜VR研修で新人教育を全店展開</h3>
+          </div>
+          <span class="src-badge">Mogura VR / PR TIMES</span>
+        </div>
+        <div class="real-card-body">
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-num">60h削減</span>
+              <span class="metric-label">1人あたりの<br>教育時間</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">3h→30分</span>
+              <span class="metric-label">店長の<br>初回OJT時間</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">1,000店+</span>
+              <span class="metric-label">全国展開<br>店舗数</span>
+            </div>
+          </div>
+
+          <div class="what-box">
+            調理・券売機・トラブル対応・セルフ接客などのOJTをVR化。店長がつきっきりで教えていた初回オリエンテーションを30分以下に短縮。ベトナム語・中国語にも対応し、外国籍スタッフの教育コストも削減。スタッフの入れ替わりが多い多店舗FCで特に効果的。
+          </div>
+
+          <div class="result-bar">→ 店長のトレーナー実働時間が3時間→30分以下。1人あたりの習熟時間を約60時間削減</div>
+          <div class="src-link">
+            出典：<a href="https://www.moguravr.com/matsuya-foods-vr-training/" target="_blank">Mogura VR</a>
+            ／ <a href="https://prtimes.jp/main/html/rd/p/000000552.000012383.html" target="_blank">PR TIMES（松屋フーズ）</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- KFC -->
+      <div class="real-card">
+        <div class="real-card-header">
+          <div>
+            <h3>KFC（ケンタッキーフライドチキン）｜VR調理研修</h3>
+          </div>
+          <span class="src-badge">各メディア報道</span>
+        </div>
+        <div class="real-card-body">
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-num">60%削減</span>
+              <span class="metric-label">研修時間<br>短縮率</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">25分→10分</span>
+              <span class="metric-label">フライドチキン<br>調理研修時間</span>
+            </div>
+          </div>
+
+          <div class="what-box">
+            フライドチキンの調理方法をVR化して研修。熟練トレーナーがつきっきりで教える方式からVR自習方式に移行。研修時間を60%削減しながら習熟度は維持。多店舗・多国籍スタッフへのスケーラブルな展開が可能になった。
+          </div>
+
+          <div class="result-bar">→ 研修時間を25分→10分（60%削減）。トレーナー工数をスタッフ増加に比例させずに済む</div>
+        </div>
+      </div>
+
+      <!-- パーソルテンプスタッフ -->
+      <div class="real-card">
+        <div class="real-card-header">
+          <div>
+            <h3>パーソルテンプスタッフ｜社内チャットbot（6,000名規模）</h3>
+          </div>
+          <span class="src-badge">ユーザーローカル導入事例</span>
+        </div>
+        <div class="real-card-body">
+          <div class="metrics-row">
+            <div class="metric-box">
+              <span class="metric-num">95%削減</span>
+              <span class="metric-label">確認電話の<br>発生件数</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">30分→1分</span>
+              <span class="metric-label">情報検索<br>にかかる時間</span>
+            </div>
+          </div>
+
+          <div class="what-box">
+            全国6,000名規模の多拠点組織でAIチャットbotを導入。「確認のために電話する」という行動をbotが代替。情報検索にかかっていた30分が1分に短縮され、業務担当者への確認電話も95%削減された。FC本部とSVの関係に直接転用可能な構成。
+          </div>
+
+          <div class="result-bar">→ 情報検索30分→1分、確認電話95%削減。SVへの「ちょっと聞いていいですか」が激減</div>
+          <div class="src-link">
+            参考：<a href="https://admina.moneyforward.com/jp/blog/internal-chatbot-case-studies-10" target="_blank">社内チャットbot事例まとめ</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- NOTE CASES -->
+<section>
+  <div class="container">
+    <div class="section-label">note・現場の声</div>
+    <h2>実務者・経営者がnoteに書いた「やってみた」</h2>
+    <p>大手チェーンではなく、中小規模の飲食店・多店舗経営者・DX担当者が自ら試して投稿した記事。FC加盟店の現実に近い事例。</p>
+
+    <div class="note-grid">
+
+      <div class="note-card">
+        <span class="note-label">note — 飲食店経営者</span>
+        <h4><a href="https://note.com/bn_akanuma/n/n6ab89423c86a" target="_blank">読まれないマニュアルが劇的に変わる！AIで作る「実質無料」のスタッフ教育術</a></h4>
+        <p>ChatGPT + Gammaを使って飲食店スタッフ向け教育マニュアルをスライド化。「作る工数がかかりすぎて更新できない」問題をAIで解決した実践記。</p>
+        <span class="note-num">→ 実質無料でマニュアルをスライド教材に変換</span>
+      </div>
+
+      <div class="note-card">
+        <span class="note-label">note — NANOHA.ai</span>
+        <h4><a href="https://note.com/nanoha_aibiz/n/n7d91be1f1a69" target="_blank">アルバイト教育マニュアル作成が面倒すぎる。AIに丸投げしたら2時間で完璧なものができた</a></h4>
+        <p>開店準備・接客・レジ・クレーム対応・閉店作業を含む完全マニュアルをChatGPTに作らせた実験記。従来は数日かかっていた作業が2時間で完了。</p>
+        <span class="note-num">→ 数日→2時間でマニュアル完成</span>
+      </div>
+
+      <div class="note-card">
+        <span class="note-label">note — ねもたく（企業AI参謀）</span>
+        <h4><a href="https://note.com/nemoto_itceo/n/nae4c2f20566b" target="_blank">教育コストを大幅削減｜AIで社員研修・マニュアル・FAQ対応を仕組み化する実践ガイド</a></h4>
+        <p>Gemini + NotebookLM を使った社員教育の仕組み化を解説。マニュアル自動生成・対話型FAQ・クイズによる知識定着テストをAIが代替する構成。</p>
+        <span class="note-num">→ マニュアル作成：半日〜1日 → 10〜20分に短縮</span>
+      </div>
+
+      <div class="note-card">
+        <span class="note-label">note — 上場企業のAI責任者</span>
+        <h4><a href="https://note.com/ai_sales/n/nfefdf904cc69" target="_blank">もうマニュアル作成に時間はかけない！AIで録画から画像付き手順書を自動生成</a></h4>
+        <p>PC操作を動画録画 → ChatGPTエージェントモードで画像付きWord形式マニュアルを自動生成。「やり方を見せてもらい文字に起こす」工程をAIが全自動化。</p>
+        <span class="note-num">→ 操作動画を録るだけで手順書が自動完成</span>
+      </div>
+
+      <div class="note-card">
+        <span class="note-label">note — いわさき</span>
+        <h4><a href="https://note.com/sukiyaki_fan/n/n94cfa0b300de" target="_blank">社内マニュアルの迷子を解消するAIチャットボット：開発からテストまでの道のり</a></h4>
+        <p>Googleドライブと連携した社内マニュアル自動検索チャットbotの開発記録。「どのファイルに書いてあるか分からない」問題をAI検索で解決。</p>
+        <span class="note-num">→ Googleドライブの既存資料をそのままbot化</span>
+      </div>
+
+      <div class="note-card">
+        <span class="note-label">note — u.m.a.u.m.a（飲食×AI）</span>
+        <h4><a href="https://note.com/witty_ixora1236/n/n093ff6381cb6" target="_blank">飲食店こそAIを使い倒せ！ChatGPT×業務改善で"1人分の働き"を増やす術</a></h4>
+        <p>飲食店経営者目線でのChatGPT活用。スタッフ教育チェックリスト・急な欠勤対応マニュアル・クレーム対応フローをAIで自動生成する方法を実践的に解説。</p>
+        <span class="note-num">→ 教育チェックリスト・対応マニュアルをAI自動生成</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- IMPLEMENTATION PATTERNS -->
+<section>
+  <div class="container">
+    <div class="section-label">実装パターン4選</div>
+    <h2>FC本部が実際に作れる構成</h2>
+    <p>上記の事例を踏まえて、一般的なエンジニアが数時間〜1日で構築できる4パターンを整理した。いずれも大規模インフラ不要。</p>
+
+    <div class="tools">
+
+      <!-- PATTERN 1 -->
+      <div class="tool-card t1">
+        <div class="tool-header">
+          <div>
+            <span class="tool-tag">Pattern 01｜最速・最小コスト</span>
+            <h3>Dify + マニュアルPDF<br>加盟店向けQ&Aチャットbot</h3>
+          </div>
+          <span class="diff-badge">難易度 ★☆☆ コード不要</span>
+        </div>
+        <div class="tool-body">
+          <p>ファミリーマートが実現した「マニュアルを検索して即回答」を、小規模FCでも再現できる構成。SVのマニュアルPDFをDifyにアップロードするだけで動く。</p>
+
+          <div class="tool-meta">
+            <div class="tool-meta-item">
+              <span class="meta-label">構築時間</span>
+              <span class="meta-value">1日</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">月額コスト</span>
+              <span class="meta-value">無料〜$59</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">必要スキル</span>
+              <span class="meta-value">コード不要</span>
+            </div>
+          </div>
+
+          <div class="how-steps">
+            <div class="how-step"><span class="step-arrow">①</span> Dify（無料）にサインアップ</div>
+            <div class="how-step"><span class="step-arrow">②</span> 「ナレッジ」タブにSVのマニュアルPDF・FAQ・対応メモをアップロード</div>
+            <div class="how-step"><span class="step-arrow">③</span> チャットbotアプリを作成しナレッジと紐付け</div>
+            <div class="how-step"><span class="step-arrow">④</span> 加盟店に公開URLを共有 → 24時間Q&A対応開始</div>
+          </div>
+
+          <div class="fc-box">
+            <strong>FC転用効果の目安：</strong>パーソルテンプスタッフの事例と同様の構成で、確認電話95%削減・検索時間1/3短縮が期待できる。Dify無料枠（200メッセージ/月）でPoCに十分。
+          </div>
+
+          <div class="src-link">
+            参考記事：<a href="https://sophiate.co.jp/why-you-can-build-an-internal-faq-bot-in-just-one-day-with-rag-and-dify/" target="_blank">社内FAQボットを1日で作る！RAG×Difyで業務効率化</a>
+            ／ <a href="https://qiita.com/shivixay_souza/items/718b0e08b848e15d31b1" target="_blank">店舗からの問い合わせに答えるチャットbot（Qiita）</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATTERN 2 -->
+      <div class="tool-card t2">
+        <div class="tool-header">
+          <div>
+            <span class="tool-tag">Pattern 02｜Google環境で完結</span>
+            <h3>Google Workspace + Gemini API<br>（Apps Script）</h3>
+          </div>
+          <span class="diff-badge">難易度 ★★☆ JS基礎必要</span>
+        </div>
+        <div class="tool-body">
+          <p>すでにGoogleスプレッドシート・Googleドライブを使っている環境なら追加のサービス契約不要。Apps ScriptでGemini APIを呼ぶだけ。Googleチャット経由で加盟店に展開できる。</p>
+
+          <div class="tool-meta">
+            <div class="tool-meta-item">
+              <span class="meta-label">構築時間</span>
+              <span class="meta-value">1〜2時間</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">月額コスト</span>
+              <span class="meta-value">無料〜数百円</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">無料枠</span>
+              <span class="meta-value">60 req/分</span>
+            </div>
+          </div>
+
+          <div class="how-steps">
+            <div class="how-step"><span class="step-arrow">①</span> GoogleスプレッドシートにSVのFAQ（質問・回答）を入力</div>
+            <div class="how-step"><span class="step-arrow">②</span> Apps ScriptでGemini APIを呼び出し、シートを元に回答生成</div>
+            <div class="how-step"><span class="step-arrow">③</span> Googleチャットのbotとして加盟店に公開</div>
+          </div>
+
+          <div class="fc-box">
+            <strong>FC転用効果の目安：</strong>「ねもたく」noteの事例と同等の構成。マニュアル作成・FAQ自動応答・知識定着クイズまで同じ環境で実現できる。
+          </div>
+
+          <div class="src-link">
+            公式チュートリアル：<a href="https://developers.google.com/workspace/add-ons/samples/tutorial-ai-knowledge-assistant" target="_blank">Google Chat × Gemini AI Knowledge Assistant</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATTERN 3 -->
+      <div class="tool-card t3">
+        <div class="tool-header">
+          <div>
+            <span class="tool-tag">Pattern 03｜Googleドライブを自動RAG化</span>
+            <h3>n8n + Google Drive + Gemini<br>（ファイル更新で自動同期）</h3>
+          </div>
+          <span class="diff-badge">難易度 ★★☆ ノーコード操作</span>
+        </div>
+        <div class="tool-body">
+          <p>既存のGoogleドライブにある操作マニュアル・議事録・FAQ資料をそのままRAGのナレッジ源として利用。ドライブのファイルを更新すれば、botの回答も自動で最新化される。</p>
+
+          <div class="tool-meta">
+            <div class="tool-meta-item">
+              <span class="meta-label">構築時間</span>
+              <span class="meta-value">半日〜1日</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">月額コスト</span>
+              <span class="meta-value">n8n無料<br>+API代</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">API費用目安</span>
+              <span class="meta-value">1,000問/月<br>約500〜1,000円</span>
+            </div>
+          </div>
+
+          <div class="how-steps">
+            <div class="how-step"><span class="step-arrow">①</span> n8nのテンプレートを読み込み（5分で設定完了）</div>
+            <div class="how-step"><span class="step-arrow">②</span> Google DriveフォルダとGemini APIを紐付け</div>
+            <div class="how-step"><span class="step-arrow">③</span> ドライブのファイルが更新されると自動でRAGナレッジも更新</div>
+            <div class="how-step"><span class="step-arrow">④</span> チャット画面から加盟店が質問 → 最新マニュアルを元に回答</div>
+          </div>
+
+          <div class="fc-box">
+            <strong>FC転用効果の目安：</strong>「いわさき」noteの事例と同等。Googleドライブに既存資料がある本部はすぐに試せる。マニュアル更新の手間も「ファイルを上書きするだけ」になる。
+          </div>
+
+          <div class="src-link">
+            n8nテンプレート：<a href="https://n8n.io/workflows/2753-rag-chatbot-for-company-documents-using-google-drive-and-gemini/" target="_blank">RAG chatbot × Google Drive × Gemini</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATTERN 4 -->
+      <div class="tool-card t4">
+        <div class="tool-header">
+          <div>
+            <span class="tool-tag">Pattern 04｜マニュアル自動生成</span>
+            <h3>ChatGPT / Claude API<br>SVの「話したこと」をマニュアル化</h3>
+          </div>
+          <span class="diff-badge">難易度 ★☆☆ プロンプトのみ</span>
+        </div>
+        <div class="tool-body">
+          <p>松屋フーズ・KFCのような高コストなVR研修ではなく、まず「マニュアル自体を作る工数」をAIで削減する。SVへのインタビュー議事録・音声文字起こしをAIに渡すだけでマニュアルが自動生成される。</p>
+
+          <div class="tool-meta">
+            <div class="tool-meta-item">
+              <span class="meta-label">構築時間</span>
+              <span class="meta-value">数時間</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">月額コスト</span>
+              <span class="meta-value">ChatGPT Plus<br>$20/月〜</span>
+            </div>
+            <div class="tool-meta-item">
+              <span class="meta-label">必要スキル</span>
+              <span class="meta-value">プロンプト<br>作成のみ</span>
+            </div>
+          </div>
+
+          <div class="how-steps">
+            <div class="how-step"><span class="step-arrow">①</span> SVへのインタビューや通話を音声録音（Zoom / Notionなど）</div>
+            <div class="how-step"><span class="step-arrow">②</span> 文字起こしをChatGPT / Claudeに貼り付け「マニュアルにして」と指示</div>
+            <div class="how-step"><span class="step-arrow">③</span> 生成されたマニュアルを確認・微修正してGoogleドライブに保存</div>
+            <div class="how-step"><span class="step-arrow">④</span> Pattern①〜③のbotのナレッジとして登録</div>
+          </div>
+
+          <div class="fc-box">
+            <strong>FC転用効果の目安：</strong>「NANOHA.ai」noteと同等。数日かかっていたマニュアル作成が2時間で完了。SVの「言語化」コストを先に下げることで、その後のAI化がスムーズになる。
+          </div>
+
+          <div class="src-link">
+            参考：<a href="https://note.com/nanoha_aibiz/n/n7d91be1f1a69" target="_blank">アルバイトマニュアルAIに丸投げしたら2時間で完成（note）</a>
+            ／ <a href="https://note.com/ai_sales/n/nfefdf904cc69" target="_blank">録画から画像付き手順書を自動生成（note）</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPARISON TABLE -->
+<section>
+  <div class="container">
+    <div class="section-label">比較</div>
+    <h2>4パターンの選び方</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>パターン</th>
+          <th>何を解決するか</th>
+          <th>構築時間</th>
+          <th>月額目安</th>
+          <th>類似する大手事例</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① Dify + PDF</td>
+          <td>加盟店の「SV電話」を削減</td>
+          <td>1日</td>
+          <td>無料〜$59</td>
+          <td>ファミリーマートのマニュアル検索AI</td>
+        </tr>
+        <tr>
+          <td>② Google Workspace + Gemini</td>
+          <td>FAQ自動回答 + 知識定着</td>
+          <td>1〜2時間</td>
+          <td>無料〜数百円</td>
+          <td>パーソルテンプスタッフの確認電話95%削減</td>
+        </tr>
+        <tr>
+          <td>③ n8n + Google Drive</td>
+          <td>マニュアル更新の自動同期</td>
+          <td>半日〜1日</td>
+          <td>ほぼ無料</td>
+          <td>ファミリーマートの音声検索（自動更新版）</td>
+        </tr>
+        <tr>
+          <td>④ ChatGPT/Claude でマニュアル生成</td>
+          <td>ナレッジの言語化コストを削減</td>
+          <td>数時間</td>
+          <td>$20/月〜</td>
+          <td>松屋フーズ型の「教育設計」自動化</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ROADMAP -->
+<section>
+  <div class="container">
+    <div class="section-label">実行ステップ</div>
+    <h2>打ち手の順序と各ステップの障壁</h2>
+
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-num">1</div>
+        <div class="roadmap-content">
+          <h3>Pattern④でマニュアルをAI自動生成（Step A）</h3>
+          <p>SVへのインタビューや通話録音をAIに渡して、まず「教えるべき内容」をデータ化する。VR研修より100倍安く、同様の「標準化」効果が出る。</p>
+          <span class="roadmap-tool">ツール：ChatGPT / Claude</span>
+          <div class="roadmap-obstacle">⚠ 障壁：SVが「言語化する必要性」を感じない。まず1つの業務だけで試してみせることが有効</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">2</div>
+        <div class="roadmap-content">
+          <h3>Pattern①でDifyに登録してPoCを動かす（Step B入口）</h3>
+          <p>作ったマニュアルをDifyにアップ→URLを社内でシェア→「実際に使えるか」を1週間で検証する。予算承認前に動くものを見せることが重要。</p>
+          <span class="roadmap-tool">ツール：Dify（無料プラン）</span>
+          <div class="roadmap-obstacle">⚠ 障壁：最初の回答精度は高くない。「ナレッジの量が少ないから」と説明できる準備を</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">3</div>
+        <div class="roadmap-content">
+          <h3>Googleドライブ資産をPattern③で自動ナレッジ化</h3>
+          <p>既存の紙マニュアル・PDF・議事録をGoogleドライブに集約し、n8nで自動RAG連携。マニュアルを更新するだけでbotの回答が最新になる仕組みを作る。</p>
+          <span class="roadmap-tool">ツール：n8n + Google Drive + Gemini</span>
+          <div class="roadmap-obstacle">⚠ 障壁：既存資料のデジタル化・整理に工数がかかる。スキャン + OCR から始める必要がある場合も</div>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">4</div>
+        <div class="roadmap-content">
+          <h3>全加盟店に展開してSVを「例外対応」に集中させる</h3>
+          <p>botが定型を担うことで、SVは「botで解決できなかった例外」と「関係構築」に集中できる。ファミリーマートが7,000店で実現したモデルを自社規模で再現する。</p>
+          <span class="roadmap-tool">ツール：Dify公開URL / Google Chat bot</span>
+          <div class="roadmap-obstacle">⚠ 障壁：加盟店オーナーのITリテラシーがばらつく。LINEやGoogleフォーム経由での入口設計が重要</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  FC本部向け AI活用実態レポート｜他チェーン事例 + note現場の声 + 実装パターン4選
+</footer>
+
+</body>
+</html>
